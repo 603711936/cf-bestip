@@ -1,0 +1,6 @@
+45.77.108.57:1080#US_191ms_proxifly
+104.222.242.132:20000#US_348ms_proxifly
+69.87.200.101:20167#US_348ms_proxifly
+67.201.58.190:4145#US_368ms_proxifly
+192.252.220.89:4145#US_378ms_proxifly
+192.252.215.2:4145#US_396ms_proxifly
