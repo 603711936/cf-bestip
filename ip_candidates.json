@@ -1,0 +1,1573 @@
+{
+  "meta": {
+    "generated_at": "2026-12-12T04:31:42.483835Z",
+    "total_nodes": 119,
+    "regions": {
+      "CA": 16,
+      "HK": 2,
+      "DE": 11,
+      "FR": 0,
+      "GB": 14,
+      "IN": 7,
+      "IT": 11,
+      "JP": 14,
+      "NL": 12,
+      "RU": 6,
+      "US": 11,
+      "SG": 15
+    },
+    "version": "2.1-single-domain",
+    "test_domain": "check.603711936.us.ci",
+    "proxy_check_method": "api",
+    "total_proxies": 19
+  },
+  "nodes": [
+    {
+      "ip": "172.66.198.204",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        22,
+        27,
+        22
+      ],
+      "samples": 3,
+      "score": 0.8964
+    },
+    {
+      "ip": "104.18.111.169",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        23,
+        24,
+        23
+      ],
+      "samples": 3,
+      "score": 0.896
+    },
+    {
+      "ip": "104.16.132.233",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        23,
+        24,
+        22
+      ],
+      "samples": 3,
+      "score": 0.8951
+    },
+    {
+      "ip": "104.25.181.77",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        23,
+        23,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8942
+    },
+    {
+      "ip": "172.67.239.168",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        24,
+        25,
+        23
+      ],
+      "samples": 3,
+      "score": 0.8911
+    },
+    {
+      "ip": "172.67.220.237",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        24,
+        25,
+        23
+      ],
+      "samples": 3,
+      "score": 0.8911
+    },
+    {
+      "ip": "104.24.172.117",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        24,
+        26,
+        23
+      ],
+      "samples": 3,
+      "score": 0.8902
+    },
+    {
+      "ip": "104.20.54.238",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        31,
+        23,
+        23
+      ],
+      "samples": 3,
+      "score": 0.8897
+    },
+    {
+      "ip": "104.16.47.233",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        25,
+        24,
+        25
+      ],
+      "samples": 3,
+      "score": 0.888
+    },
+    {
+      "ip": "104.24.70.148",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        24,
+        25,
+        25
+      ],
+      "samples": 3,
+      "score": 0.888
+    },
+    {
+      "ip": "104.17.206.46",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        24,
+        24,
+        30
+      ],
+      "samples": 3,
+      "score": 0.8875
+    },
+    {
+      "ip": "104.25.172.117",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        25,
+        24,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8871
+    },
+    {
+      "ip": "172.64.85.158",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        26,
+        24,
+        25
+      ],
+      "samples": 3,
+      "score": 0.8871
+    },
+    {
+      "ip": "104.18.178.172",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        26,
+        24,
+        25
+      ],
+      "samples": 3,
+      "score": 0.8871
+    },
+    {
+      "ip": "104.19.52.57",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        24,
+        25,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8871
+    },
+    {
+      "ip": "104.27.69.170",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        24,
+        25,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8871
+    },
+    {
+      "ip": "104.16.47.166",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        27,
+        24,
+        25
+      ],
+      "samples": 3,
+      "score": 0.8862
+    },
+    {
+      "ip": "104.17.69.33",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        28,
+        25,
+        24
+      ],
+      "samples": 3,
+      "score": 0.8853
+    },
+    {
+      "ip": "104.18.92.124",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        25,
+        24,
+        28
+      ],
+      "samples": 3,
+      "score": 0.8853
+    },
+    {
+      "ip": "104.17.90.183",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        28,
+        23,
+        25
+      ],
+      "samples": 3,
+      "score": 0.8844
+    },
+    {
+      "ip": "104.25.194.73",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        26,
+        27,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8841
+    },
+    {
+      "ip": "104.27.60.145",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        25,
+        28,
+        22
+      ],
+      "samples": 3,
+      "score": 0.8836
+    },
+    {
+      "ip": "172.64.38.88",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        27,
+        25,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8832
+    },
+    {
+      "ip": "172.67.91.52",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        27,
+        25,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8832
+    },
+    {
+      "ip": "104.25.150.55",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        25,
+        27,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8832
+    },
+    {
+      "ip": "172.67.242.46",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        25,
+        26,
+        27
+      ],
+      "samples": 3,
+      "score": 0.8832
+    },
+    {
+      "ip": "104.16.45.89",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        26,
+        25,
+        27
+      ],
+      "samples": 3,
+      "score": 0.8832
+    },
+    {
+      "ip": "172.66.163.82",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        29,
+        26,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8823
+    },
+    {
+      "ip": "104.24.81.36",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        26,
+        25,
+        28
+      ],
+      "samples": 3,
+      "score": 0.8823
+    },
+    {
+      "ip": "172.67.140.8",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        29,
+        25,
+        21
+      ],
+      "samples": 3,
+      "score": 0.8818
+    },
+    {
+      "ip": "104.21.38.255",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        25,
+        32,
+        24
+      ],
+      "samples": 3,
+      "score": 0.8818
+    },
+    {
+      "ip": "172.67.228.143",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        31,
+        25,
+        23
+      ],
+      "samples": 3,
+      "score": 0.8818
+    },
+    {
+      "ip": "104.25.70.218",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        30,
+        26,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8814
+    },
+    {
+      "ip": "104.18.189.15",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        27,
+        26,
+        23
+      ],
+      "samples": 3,
+      "score": 0.8814
+    },
+    {
+      "ip": "104.17.96.119",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        29,
+        26,
+        25
+      ],
+      "samples": 3,
+      "score": 0.8814
+    },
+    {
+      "ip": "104.21.12.141",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        25,
+        29,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8814
+    },
+    {
+      "ip": "104.18.63.195",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        32,
+        25,
+        23
+      ],
+      "samples": 3,
+      "score": 0.8809
+    },
+    {
+      "ip": "104.16.87.21",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        28,
+        23,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8805
+    },
+    {
+      "ip": "104.24.142.80",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        26,
+        25,
+        30
+      ],
+      "samples": 3,
+      "score": 0.8805
+    },
+    {
+      "ip": "104.16.227.31",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        28,
+        27,
+        27
+      ],
+      "samples": 3,
+      "score": 0.8802
+    },
+    {
+      "ip": "104.16.190.46",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        32,
+        26,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8796
+    },
+    {
+      "ip": "104.17.107.122",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        32,
+        26,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8796
+    },
+    {
+      "ip": "104.24.68.60",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        26,
+        27,
+        28
+      ],
+      "samples": 3,
+      "score": 0.8793
+    },
+    {
+      "ip": "104.25.206.112",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        27,
+        25,
+        27
+      ],
+      "samples": 3,
+      "score": 0.8793
+    },
+    {
+      "ip": "104.21.117.10",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        28,
+        27,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8793
+    },
+    {
+      "ip": "104.19.27.208",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        27,
+        25,
+        27
+      ],
+      "samples": 3,
+      "score": 0.8793
+    },
+    {
+      "ip": "172.67.166.211",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        33,
+        26,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8788
+    },
+    {
+      "ip": "104.18.90.2",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        27,
+        24,
+        27
+      ],
+      "samples": 3,
+      "score": 0.8784
+    },
+    {
+      "ip": "172.66.143.126",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        30,
+        26,
+        27
+      ],
+      "samples": 3,
+      "score": 0.8775
+    },
+    {
+      "ip": "104.19.191.55",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        26,
+        27,
+        30
+      ],
+      "samples": 3,
+      "score": 0.8775
+    },
+    {
+      "ip": "104.19.177.113",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        29,
+        27,
+        25
+      ],
+      "samples": 3,
+      "score": 0.8775
+    },
+    {
+      "ip": "104.16.93.103",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        29,
+        27,
+        24
+      ],
+      "samples": 3,
+      "score": 0.8767
+    },
+    {
+      "ip": "104.17.92.78",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        27,
+        31,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8767
+    },
+    {
+      "ip": "104.16.244.144",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        30,
+        25,
+        27
+      ],
+      "samples": 3,
+      "score": 0.8767
+    },
+    {
+      "ip": "172.67.127.49",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        29,
+        28,
+        28
+      ],
+      "samples": 3,
+      "score": 0.8763
+    },
+    {
+      "ip": "104.27.16.174",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        28,
+        28,
+        29
+      ],
+      "samples": 3,
+      "score": 0.8763
+    },
+    {
+      "ip": "104.17.204.166",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        35,
+        25,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8761
+    },
+    {
+      "ip": "104.17.240.122",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        34,
+        26,
+        24
+      ],
+      "samples": 3,
+      "score": 0.8761
+    },
+    {
+      "ip": "104.20.33.168",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        27,
+        28,
+        22
+      ],
+      "samples": 3,
+      "score": 0.8758
+    },
+    {
+      "ip": "172.64.53.84",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        30,
+        27,
+        24
+      ],
+      "samples": 3,
+      "score": 0.8758
+    },
+    {
+      "ip": "104.19.220.26",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        32,
+        27,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8758
+    },
+    {
+      "ip": "104.17.104.69",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        27,
+        23,
+        29
+      ],
+      "samples": 3,
+      "score": 0.8758
+    },
+    {
+      "ip": "104.17.160.198",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        26,
+        32,
+        27
+      ],
+      "samples": 3,
+      "score": 0.8758
+    },
+    {
+      "ip": "104.16.75.246",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        35,
+        24,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8752
+    },
+    {
+      "ip": "104.24.238.54",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        33,
+        27,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8749
+    },
+    {
+      "ip": "104.21.21.235",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        31,
+        28,
+        28
+      ],
+      "samples": 3,
+      "score": 0.8746
+    },
+    {
+      "ip": "104.24.146.44",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        33,
+        27,
+        25
+      ],
+      "samples": 3,
+      "score": 0.874
+    },
+    {
+      "ip": "104.26.0.147",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        28,
+        26,
+        30
+      ],
+      "samples": 3,
+      "score": 0.8737
+    },
+    {
+      "ip": "104.24.161.219",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        35,
+        26,
+        27
+      ],
+      "samples": 3,
+      "score": 0.8731
+    },
+    {
+      "ip": "172.67.75.230",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        31,
+        27,
+        22
+      ],
+      "samples": 3,
+      "score": 0.8731
+    },
+    {
+      "ip": "104.17.21.67",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        33,
+        24,
+        27
+      ],
+      "samples": 3,
+      "score": 0.8731
+    },
+    {
+      "ip": "104.25.113.164",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        35,
+        26,
+        27
+      ],
+      "samples": 3,
+      "score": 0.8731
+    },
+    {
+      "ip": "104.26.0.150",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        33,
+        27,
+        24
+      ],
+      "samples": 3,
+      "score": 0.8731
+    },
+    {
+      "ip": "104.18.102.40",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        40,
+        25,
+        22
+      ],
+      "samples": 3,
+      "score": 0.8729
+    },
+    {
+      "ip": "104.16.70.29",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        28,
+        25,
+        30
+      ],
+      "samples": 3,
+      "score": 0.8728
+    },
+    {
+      "ip": "172.64.95.63",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        35,
+        27,
+        25
+      ],
+      "samples": 3,
+      "score": 0.8722
+    },
+    {
+      "ip": "104.24.225.217",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        28,
+        24,
+        30
+      ],
+      "samples": 3,
+      "score": 0.8719
+    },
+    {
+      "ip": "141.101.113.154",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        28,
+        33,
+        27
+      ],
+      "samples": 3,
+      "score": 0.8719
+    },
+    {
+      "ip": "172.67.98.65",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        27,
+        33,
+        28
+      ],
+      "samples": 3,
+      "score": 0.8719
+    },
+    {
+      "ip": "104.16.1.72",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        29,
+        27,
+        29
+      ],
+      "samples": 3,
+      "score": 0.8716
+    },
+    {
+      "ip": "172.67.202.83",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        37,
+        26,
+        27
+      ],
+      "samples": 3,
+      "score": 0.8714
+    },
+    {
+      "ip": "104.19.199.107",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        24,
+        31,
+        28
+      ],
+      "samples": 3,
+      "score": 0.8711
+    },
+    {
+      "ip": "104.27.9.26",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        30,
+        27,
+        29
+      ],
+      "samples": 3,
+      "score": 0.8707
+    },
+    {
+      "ip": "172.64.154.94",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        30,
+        29,
+        27
+      ],
+      "samples": 3,
+      "score": 0.8707
+    },
+    {
+      "ip": "104.21.39.102",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        27,
+        37,
+        25
+      ],
+      "samples": 3,
+      "score": 0.8705
+    },
+    {
+      "ip": "104.16.122.80",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        30,
+        29,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8699
+    },
+    {
+      "ip": "172.67.146.101",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        41,
+        26,
+        24
+      ],
+      "samples": 3,
+      "score": 0.8699
+    },
+    {
+      "ip": "104.24.55.53",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        36,
+        27,
+        23
+      ],
+      "samples": 3,
+      "score": 0.8696
+    },
+    {
+      "ip": "104.18.130.108",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        36,
+        28,
+        27
+      ],
+      "samples": 3,
+      "score": 0.8693
+    },
+    {
+      "ip": "172.65.231.91",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        29,
+        30,
+        24
+      ],
+      "samples": 3,
+      "score": 0.8681
+    },
+    {
+      "ip": "104.24.128.17",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        30,
+        29,
+        24
+      ],
+      "samples": 3,
+      "score": 0.8681
+    },
+    {
+      "ip": "104.18.223.102",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        29,
+        23,
+        29
+      ],
+      "samples": 3,
+      "score": 0.8681
+    },
+    {
+      "ip": "104.24.73.11",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        35,
+        28,
+        24
+      ],
+      "samples": 3,
+      "score": 0.8675
+    },
+    {
+      "ip": "172.67.167.252",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        26,
+        28,
+        38
+      ],
+      "samples": 3,
+      "score": 0.8667
+    },
+    {
+      "ip": "104.21.99.137",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        35,
+        29,
+        27
+      ],
+      "samples": 3,
+      "score": 0.8664
+    },
+    {
+      "ip": "104.19.86.169",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        36,
+        29,
+        28
+      ],
+      "samples": 3,
+      "score": 0.8664
+    },
+    {
+      "ip": "104.17.169.61",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        32,
+        28,
+        30
+      ],
+      "samples": 3,
+      "score": 0.8661
+    },
+    {
+      "ip": "104.16.55.90",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        31,
+        31,
+        30
+      ],
+      "samples": 3,
+      "score": 0.8649
+    },
+    {
+      "ip": "172.67.123.13",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        37,
+        29,
+        27
+      ],
+      "samples": 3,
+      "score": 0.8646
+    },
+    {
+      "ip": "162.159.196.11",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        43,
+        24,
+        27
+      ],
+      "samples": 3,
+      "score": 0.8643
+    },
+    {
+      "ip": "104.25.214.9",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        28,
+        35,
+        30
+      ],
+      "samples": 3,
+      "score": 0.8635
+    },
+    {
+      "ip": "104.17.195.22",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        42,
+        24,
+        28
+      ],
+      "samples": 3,
+      "score": 0.8614
+    },
+    {
+      "ip": "104.24.20.239",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        31,
+        32,
+        26
+      ],
+      "samples": 3,
+      "score": 0.8606
+    },
+    {
+      "ip": "104.25.187.133",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        30,
+        35,
+        24
+      ],
+      "samples": 3,
+      "score": 0.86
+    },
+    {
+      "ip": "104.24.201.122",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        30,
+        39,
+        27
+      ],
+      "samples": 3,
+      "score": 0.8591
+    },
+    {
+      "ip": "104.27.206.61",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        37,
+        24,
+        30
+      ],
+      "samples": 3,
+      "score": 0.8583
+    },
+    {
+      "ip": "172.67.155.176",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        31,
+        27,
+        36
+      ],
+      "samples": 3,
+      "score": 0.858
+    },
+    {
+      "ip": "104.19.177.110",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        31,
+        34,
+        25
+      ],
+      "samples": 3,
+      "score": 0.858
+    },
+    {
+      "ip": "104.16.195.31",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        31,
+        32,
+        40
+      ],
+      "samples": 3,
+      "score": 0.8543
+    },
+    {
+      "ip": "104.27.40.168",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        29,
+        51,
+        29
+      ],
+      "samples": 3,
+      "score": 0.8541
+    },
+    {
+      "ip": "104.24.158.37",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        43,
+        30,
+        25
+      ],
+      "samples": 3,
+      "score": 0.8539
+    },
+    {
+      "ip": "104.19.170.115",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        43,
+        27,
+        31
+      ],
+      "samples": 3,
+      "score": 0.8519
+    },
+    {
+      "ip": "104.16.65.206",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        23,
+        33,
+        34
+      ],
+      "samples": 3,
+      "score": 0.8489
+    },
+    {
+      "ip": "172.65.38.133",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        42,
+        33,
+        31
+      ],
+      "samples": 3,
+      "score": 0.8489
+    },
+    {
+      "ip": "104.21.216.63",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        37,
+        34,
+        25
+      ],
+      "samples": 3,
+      "score": 0.8444
+    },
+    {
+      "ip": "172.65.49.102",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        39,
+        36,
+        28
+      ],
+      "samples": 3,
+      "score": 0.8381
+    },
+    {
+      "ip": "104.17.61.181",
+      "port": 443,
+      "region": "US",
+      "colo": "MSP",
+      "latencies": [
+        49,
+        25,
+        33
+      ],
+      "samples": 3,
+      "score": 0.8378
+    },
+    {
+      "ip": "141.101.120.113",
+      "port": 443,
+      "region": "US",
+      "colo": "ORD",
+      "latencies": [
+        41,
+        43,
+        54
+      ],
+      "samples": 3,
+      "score": 0.8123
+    },
+    {
+      "ip": "162.159.250.245",
+      "port": 443,
+      "region": "US",
+      "colo": "DFW",
+      "latencies": [
+        70,
+        41,
+        45
+      ],
+      "samples": 3,
+      "score": 0.7927
+    }
+  ]
+}
