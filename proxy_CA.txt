@@ -1,0 +1,6 @@
+192.111.130.5:17002#CA_411ms_proxifly
+192.111.137.37:18762#CA_430ms_proxifly
+198.8.84.3:4145#CA_433ms_proxifly
+68.71.249.158:4145#CA_441ms_proxifly
+68.71.252.38:4145#CA_454ms_proxifly
+198.8.94.170:4145#CA_815ms_proxifly

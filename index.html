@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloudflare IP 优选</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .header .subtitle {
+            font-size: 1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+        .header .meta {
+            font-size: 0.85em;
+            opacity: 0.85;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .stat-card h3 {
+            color: #667eea;
+            font-size: 0.9em;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .stat-card .value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #333;
+        }
+        .download-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .download-section h2 {
+            color: #333;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .download-btn {
+            padding: 15px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95em;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+            text-align: center;
+            color: white;
+        }
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        .btn-primary {
+            background: #667eea;
+        }
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+        .btn-success {
+            background: #48bb78;
+        }
+        .btn-success:hover {
+            background: #38a169;
+        }
+        .btn-info {
+            background: #4299e1;
+        }
+        .btn-info:hover {
+            background: #3182ce;
+        }
+        .region-section {
+            margin-bottom: 30px;
+        }
+        .region-section h2 {
+            color: white;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .region-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        .region-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .region-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+        .region-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .region-count {
+            font-size: 0.8em;
+            opacity: 0.9;
+        }
+        .region-body {
+            padding: 20px;
+        }
+        .section-title {
+            font-size: 1em;
+            margin-bottom: 12px;
+            margin-top: 20px;
+            color: #333;
+            font-weight: 600;
+            border-left: 4px solid #667eea;
+            padding-left: 10px;
+        }
+        .section-title:first-child {
+            margin-top: 0;
+        }
+        .ip-list, .proxy-list {
+            margin-bottom: 15px;
+        }
+        .ip-item, .proxy-item {
+            padding: 12px;
+            margin-bottom: 10px;
+            background: #f7fafc;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            transition: background 0.2s;
+        }
+        .proxy-item {
+            border-left-color: #48bb78;
+        }
+        .ip-item:hover, .proxy-item:hover {
+            background: #edf2f7;
+        }
+        .ip-item:last-child, .proxy-item:last-child {
+            margin-bottom: 0;
+        }
+        .ip-address {
+            font-family: 'Courier New', 'Consolas', monospace;
+            font-size: 1.05em;
+            color: #2d3748;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .ip-meta {
+            font-size: 0.85em;
+            color: #718096;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+        .badge-score {
+            background: #48bb78;
+            color: white;
+        }
+        .badge-latency {
+            background: #4299e1;
+            color: white;
+        }
+        .badge-colo {
+            background: #ed8936;
+            color: white;
+        }
+        .badge-type {
+            background: #9f7aea;
+            color: white;
+        }
+        .badge-source {
+            background: #718096;
+            color: white;
+        }
+        .region-downloads {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .region-download-btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9em;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.3s;
+            font-weight: 500;
+            color: white;
+        }
+        .region-download-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+            opacity: 0.9;
+        }
+        .footer p {
+            margin: 5px 0;
+        }
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .download-grid {
+                grid-template-columns: 1fr;
+            }
+            .region-grid {
+                grid-template-columns: 1fr;
+            }
+            .region-downloads {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌐 Cloudflare IP 优选</h1>
+            <div class="subtitle">多数据源 | HTTPS + SOCKS5 | API智能检测</div>
+            <div class="meta">更新时间: 2026-12-19 13:32:24 UTC</div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>总节点数</h3>
+                <div class="value">142</div>
+            </div>
+            <div class="stat-card">
+                <h3>覆盖地区</h3>
+                <div class="value">12</div>
+            </div>
+            <div class="stat-card">
+                <h3>代理总数</h3>
+                <div class="value">21</div>
+            </div>
+        </div>
+
+        <div class="download-section">
+            <h2>📦 全局下载</h2>
+            <div class="download-grid">
+                <a href="ip_all.txt" class="download-btn btn-primary" download>
+                    🌍 所有IP列表
+                </a>
+                <a href="proxy_all.txt" class="download-btn btn-success" download>
+                    🔑 所有代理列表
+                </a>
+                <a href="ip_candidates.json" class="download-btn btn-info" download>
+                    📄 JSON数据
+                </a>
+            </div>
+        </div>
+
+        <div class="region-section">
+            <h2>🗺️ 地区详情</h2>
+            <div class="region-grid">
+                
+        <div class="region-card">
+            <div class="region-header">
+                <span>🇨🇦 加拿大 (CA)</span>
+                <span class="region-count">13 节点</span>
+            </div>
+            <div class="region-body">
+                <div class="section-title">📡 优选IP (6)</div>
+                <div class="ip-list">
+                    
+            <div class="ip-item">
+                <div class="ip-address">104.24.83.28:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8920</span>
+                    <span class="badge badge-latency">延迟 24ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">172.67.72.11:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8897</span>
+                    <span class="badge badge-latency">延迟 22ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.19.0.38:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8853</span>
+                    <span class="badge badge-latency">延迟 23ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.17.165.126:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8791</span>
+                    <span class="badge badge-latency">延迟 23ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">172.65.208.49:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8767</span>
+                    <span class="badge badge-latency">延迟 26ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.24.64.244:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8737</span>
+                    <span class="badge badge-latency">延迟 26ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+                </div>
+                
+            <div class="section-title">🔑 推荐代理 (6)</div>
+            <div class="proxy-list">
+                
+            <div class="proxy-item">
+                <div class="ip-address">192.111.130.5:17002</div>
+                <div class="ip-meta">
+                    <span class="badge badge-type">SOCKS5</span>
+                    <span class="badge badge-latency">411ms</span>
+                    <span class="badge badge-source">proxifly</span>
+                    <span class="badge badge-colo">CA</span>
+                    
+                </div>
+            </div>
+            <div class="proxy-item">
+                <div class="ip-address">192.111.137.37:18762</div>
+                <div class="ip-meta">
+                    <span class="badge badge-type">SOCKS5</span>
+                    <span class="badge badge-latency">430ms</span>
+                    <span class="badge badge-source">proxifly</span>
+                    <span class="badge badge-colo">CA</span>
+                    
+                </div>
+            </div>
+            <div class="proxy-item">
+                <div class="ip-address">198.8.84.3:4145</div>
+                <div class="ip-meta">
+                    <span class="badge badge-type">SOCKS5</span>
+                    <span class="badge badge-latency">433ms</span>
+                    <span class="badge badge-source">proxifly</span>
+                    <span class="badge badge-colo">CA</span>
+                    
+                </div>
+            </div>
+            <div class="proxy-item">
+                <div class="ip-address">68.71.249.158:4145</div>
+                <div class="ip-meta">
+                    <span class="badge badge-type">SOCKS5</span>
+                    <span class="badge badge-latency">441ms</span>
+                    <span class="badge badge-source">proxifly</span>
+                    <span class="badge badge-colo">CA</span>
+                    
+                </div>
+            </div>
+            <div class="proxy-item">
+                <div class="ip-address">68.71.252.38:4145</div>
+                <div class="ip-meta">
+                    <span class="badge badge-type">SOCKS5</span>
+                    <span class="badge badge-latency">454ms</span>
+                    <span class="badge badge-source">proxifly</span>
+                    <span class="badge badge-colo">CA</span>
+                    
+                </div>
+            </div>
+            <div class="proxy-item">
+                <div class="ip-address">198.8.94.170:4145</div>
+                <div class="ip-meta">
+                    <span class="badge badge-type">SOCKS5</span>
+                    <span class="badge badge-latency">815ms</span>
+                    <span class="badge badge-source">proxifly</span>
+                    <span class="badge badge-colo">CA</span>
+                    
+                </div>
+            </div>
+            </div>
+                <div class="region-downloads">
+                    <a href="ip_CA.txt" class="region-download-btn btn-primary" download>📥 下载IP</a>
+                    <a href="proxy_CA.txt" class="region-download-btn btn-success" download>🔑 下载代理</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="region-card">
+            <div class="region-header">
+                <span>🇩🇪 德国 (DE)</span>
+                <span class="region-count">7 节点</span>
+            </div>
+            <div class="region-body">
+                <div class="section-title">📡 优选IP (6)</div>
+                <div class="ip-list">
+                    
+            <div class="ip-item">
+                <div class="ip-address">104.17.187.32:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8796</span>
+                    <span class="badge badge-latency">延迟 25ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.19.125.242:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8740</span>
+                    <span class="badge badge-latency">延迟 24ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">162.159.44.222:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8681</span>
+                    <span class="badge badge-latency">延迟 26ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.21.107.245:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8664</span>
+                    <span class="badge badge-latency">延迟 25ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.24.40.60:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8635</span>
+                    <span class="badge badge-latency">延迟 26ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.21.117.108:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8629</span>
+                    <span class="badge badge-latency">延迟 26ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+                </div>
+                
+            <div class="section-title">🔑 推荐代理 (4)</div>
+            <div class="proxy-list">
+                
+            <div class="proxy-item">
+                <div class="ip-address">176.9.107.170:1083</div>
+                <div class="ip-meta">
+                    <span class="badge badge-type">SOCKS5</span>
+                    <span class="badge badge-latency">501ms</span>
+                    <span class="badge badge-source">proxifly</span>
+                    <span class="badge badge-colo">DE</span>
+                    
+                </div>
+            </div>
+            <div class="proxy-item">
+                <div class="ip-address">47.245.165.201:1080</div>
+                <div class="ip-meta">
+                    <span class="badge badge-type">SOCKS5</span>
+                    <span class="badge badge-latency">1097ms</span>
+                    <span class="badge badge-source">proxifly</span>
+                    <span class="badge badge-colo">DE</span>
+                    
+                </div>
+            </div>
+            <div class="proxy-item">
+                <div class="ip-address">176.9.107.170:1081</div>
+                <div class="ip-meta">
+                    <span class="badge badge-type">SOCKS5</span>
+                    <span class="badge badge-latency">1117ms</span>
+                    <span class="badge badge-source">proxifly</span>
+                    <span class="badge badge-colo">DE</span>
+                    
+                </div>
+            </div>
+            <div class="proxy-item">
+                <div class="ip-address">91.107.179.68:10809</div>
+                <div class="ip-meta">
+                    <span class="badge badge-type">SOCKS5</span>
+                    <span class="badge badge-latency">1176ms</span>
+                    <span class="badge badge-source">proxifly</span>
+                    <span class="badge badge-colo">DE</span>
+                    
+                </div>
+            </div>
+            </div>
+                <div class="region-downloads">
+                    <a href="ip_DE.txt" class="region-download-btn btn-primary" download>📥 下载IP</a>
+                    <a href="proxy_DE.txt" class="region-download-btn btn-success" download>🔑 下载代理</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="region-card">
+            <div class="region-header">
+                <span>🇫🇷 法国 (FR)</span>
+                <span class="region-count">11 节点</span>
+            </div>
+            <div class="region-body">
+                <div class="section-title">📡 优选IP (6)</div>
+                <div class="ip-list">
+                    
+            <div class="ip-item">
+                <div class="ip-address">104.19.106.247:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8844</span>
+                    <span class="badge badge-latency">延迟 25ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.17.102.168:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8823</span>
+                    <span class="badge badge-latency">延迟 24ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">162.159.24.245:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8802</span>
+                    <span class="badge badge-latency">延迟 26ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">172.67.193.68:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8770</span>
+                    <span class="badge badge-latency">延迟 25ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.24.84.57:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8743</span>
+                    <span class="badge badge-latency">延迟 25ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.27.65.165:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8690</span>
+                    <span class="badge badge-latency">延迟 25ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+                </div>
+                
+                <div class="region-downloads">
+                    <a href="ip_FR.txt" class="region-download-btn btn-primary" download>📥 下载IP</a>
+                    <a href="proxy_FR.txt" class="region-download-btn btn-success" download>🔑 下载代理</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="region-card">
+            <div class="region-header">
+                <span>🇬🇧 英国 (GB)</span>
+                <span class="region-count">14 节点</span>
+            </div>
+            <div class="region-body">
+                <div class="section-title">📡 优选IP (6)</div>
+                <div class="ip-list">
+                    
+            <div class="ip-item">
+                <div class="ip-address">104.18.193.32:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8942</span>
+                    <span class="badge badge-latency">延迟 21ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">198.41.222.128:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8880</span>
+                    <span class="badge badge-latency">延迟 25ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.17.233.31:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8827</span>
+                    <span class="badge badge-latency">延迟 25ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.17.206.222:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8788</span>
+                    <span class="badge badge-latency">延迟 20ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">162.159.236.216:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8722</span>
+                    <span class="badge badge-latency">延迟 26ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">172.67.237.146:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8681</span>
+                    <span class="badge badge-latency">延迟 25ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+                </div>
+                
+            <div class="section-title">🔑 推荐代理 (1)</div>
+            <div class="proxy-list">
+                
+            <div class="proxy-item">
+                <div class="ip-address">82.163.195.174:1080</div>
+                <div class="ip-meta">
+                    <span class="badge badge-type">SOCKS5</span>
+                    <span class="badge badge-latency">441ms</span>
+                    <span class="badge badge-source">proxifly</span>
+                    <span class="badge badge-colo">GB</span>
+                    
+                </div>
+            </div>
+            </div>
+                <div class="region-downloads">
+                    <a href="ip_GB.txt" class="region-download-btn btn-primary" download>📥 下载IP</a>
+                    <a href="proxy_GB.txt" class="region-download-btn btn-success" download>🔑 下载代理</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="region-card">
+            <div class="region-header">
+                <span>🇭🇰 香港 (HK)</span>
+                <span class="region-count">14 节点</span>
+            </div>
+            <div class="region-body">
+                <div class="section-title">📡 优选IP (6)</div>
+                <div class="ip-list">
+                    
+            <div class="ip-item">
+                <div class="ip-address">104.19.17.255:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8796</span>
+                    <span class="badge badge-latency">延迟 23ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">172.66.176.54:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8746</span>
+                    <span class="badge badge-latency">延迟 28ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.21.89.177:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8714</span>
+                    <span class="badge badge-latency">延迟 22ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.27.29.48:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8711</span>
+                    <span class="badge badge-latency">延迟 27ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.20.26.236:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8708</span>
+                    <span class="badge badge-latency">延迟 24ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.27.78.128:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8655</span>
+                    <span class="badge badge-latency">延迟 25ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+                </div>
+                
+                <div class="region-downloads">
+                    <a href="ip_HK.txt" class="region-download-btn btn-primary" download>📥 下载IP</a>
+                    <a href="proxy_HK.txt" class="region-download-btn btn-success" download>🔑 下载代理</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="region-card">
+            <div class="region-header">
+                <span>🇮🇳 印度 (IN)</span>
+                <span class="region-count">13 节点</span>
+            </div>
+            <div class="region-body">
+                <div class="section-title">📡 优选IP (6)</div>
+                <div class="ip-list">
+                    
+            <div class="ip-item">
+                <div class="ip-address">172.66.138.222:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8893</span>
+                    <span class="badge badge-latency">延迟 23ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.19.91.53:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8889</span>
+                    <span class="badge badge-latency">延迟 25ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.18.125.54:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8841</span>
+                    <span class="badge badge-latency">延迟 26ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">198.41.211.39:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8788</span>
+                    <span class="badge badge-latency">延迟 23ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">172.67.178.148:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8726</span>
+                    <span class="badge badge-latency">延迟 24ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.25.203.21:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8719</span>
+                    <span class="badge badge-latency">延迟 26ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+                </div>
+                
+                <div class="region-downloads">
+                    <a href="ip_IN.txt" class="region-download-btn btn-primary" download>📥 下载IP</a>
+                    <a href="proxy_IN.txt" class="region-download-btn btn-success" download>🔑 下载代理</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="region-card">
+            <div class="region-header">
+                <span>🇮🇹 意大利 (IT)</span>
+                <span class="region-count">10 节点</span>
+            </div>
+            <div class="region-body">
+                <div class="section-title">📡 优选IP (6)</div>
+                <div class="ip-list">
+                    
+            <div class="ip-item">
+                <div class="ip-address">104.20.37.203:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8844</span>
+                    <span class="badge badge-latency">延迟 24ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.16.126.164:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8779</span>
+                    <span class="badge badge-latency">延迟 22ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.24.34.8:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8756</span>
+                    <span class="badge badge-latency">延迟 24ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">172.67.118.80:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8740</span>
+                    <span class="badge badge-latency">延迟 25ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.21.207.3:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8737</span>
+                    <span class="badge badge-latency">延迟 25ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.25.84.226:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8681</span>
+                    <span class="badge badge-latency">延迟 29ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+                </div>
+                
+                <div class="region-downloads">
+                    <a href="ip_IT.txt" class="region-download-btn btn-primary" download>📥 下载IP</a>
+                    <a href="proxy_IT.txt" class="region-download-btn btn-success" download>🔑 下载代理</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="region-card">
+            <div class="region-header">
+                <span>🇯🇵 日本 (JP)</span>
+                <span class="region-count">16 节点</span>
+            </div>
+            <div class="region-body">
+                <div class="section-title">📡 优选IP (6)</div>
+                <div class="ip-list">
+                    
+            <div class="ip-item">
+                <div class="ip-address">104.17.239.252:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8775</span>
+                    <span class="badge badge-latency">延迟 24ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.16.128.119:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8737</span>
+                    <span class="badge badge-latency">延迟 26ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.18.153.152:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8728</span>
+                    <span class="badge badge-latency">延迟 25ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">198.41.214.48:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8717</span>
+                    <span class="badge badge-latency">延迟 25ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">162.159.38.254:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8672</span>
+                    <span class="badge badge-latency">延迟 23ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.18.181.71:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8661</span>
+                    <span class="badge badge-latency">延迟 26ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+                </div>
+                
+            <div class="section-title">🔑 推荐代理 (2)</div>
+            <div class="proxy-list">
+                
+            <div class="proxy-item">
+                <div class="ip-address">43.133.21.24:3001</div>
+                <div class="ip-meta">
+                    <span class="badge badge-type">SOCKS5</span>
+                    <span class="badge badge-latency">841ms</span>
+                    <span class="badge badge-source">proxifly</span>
+                    <span class="badge badge-colo">JP</span>
+                    
+                </div>
+            </div>
+            <div class="proxy-item">
+                <div class="ip-address">101.36.104.239:10808</div>
+                <div class="ip-meta">
+                    <span class="badge badge-type">SOCKS5</span>
+                    <span class="badge badge-latency">846ms</span>
+                    <span class="badge badge-source">proxifly</span>
+                    <span class="badge badge-colo">JP</span>
+                    
+                </div>
+            </div>
+            </div>
+                <div class="region-downloads">
+                    <a href="ip_JP.txt" class="region-download-btn btn-primary" download>📥 下载IP</a>
+                    <a href="proxy_JP.txt" class="region-download-btn btn-success" download>🔑 下载代理</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="region-card">
+            <div class="region-header">
+                <span>🇳🇱 荷兰 (NL)</span>
+                <span class="region-count">10 节点</span>
+            </div>
+            <div class="region-body">
+                <div class="section-title">📡 优选IP (6)</div>
+                <div class="ip-list">
+                    
+            <div class="ip-item">
+                <div class="ip-address">104.17.70.233:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8731</span>
+                    <span class="badge badge-latency">延迟 25ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.21.204.200:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8646</span>
+                    <span class="badge badge-latency">延迟 24ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.19.106.12:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8643</span>
+                    <span class="badge badge-latency">延迟 28ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.19.46.93:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8634</span>
+                    <span class="badge badge-latency">延迟 21ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.19.183.105:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8563</span>
+                    <span class="badge badge-latency">延迟 22ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.17.137.112:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8536</span>
+                    <span class="badge badge-latency">延迟 23ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+                </div>
+                
+            <div class="section-title">🔑 推荐代理 (1)</div>
+            <div class="proxy-list">
+                
+            <div class="proxy-item">
+                <div class="ip-address">31.44.5.192:1081</div>
+                <div class="ip-meta">
+                    <span class="badge badge-type">SOCKS5</span>
+                    <span class="badge badge-latency">206ms</span>
+                    <span class="badge badge-source">proxifly</span>
+                    <span class="badge badge-colo">NL</span>
+                    
+                </div>
+            </div>
+            </div>
+                <div class="region-downloads">
+                    <a href="ip_NL.txt" class="region-download-btn btn-primary" download>📥 下载IP</a>
+                    <a href="proxy_NL.txt" class="region-download-btn btn-success" download>🔑 下载代理</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="region-card">
+            <div class="region-header">
+                <span>🇷🇺 俄罗斯 (RU)</span>
+                <span class="region-count">11 节点</span>
+            </div>
+            <div class="region-body">
+                <div class="section-title">📡 优选IP (6)</div>
+                <div class="ip-list">
+                    
+            <div class="ip-item">
+                <div class="ip-address">104.19.74.121:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8875</span>
+                    <span class="badge badge-latency">延迟 22ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.21.123.213:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8871</span>
+                    <span class="badge badge-latency">延迟 25ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.19.114.46:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8857</span>
+                    <span class="badge badge-latency">延迟 21ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.19.200.203:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8775</span>
+                    <span class="badge badge-latency">延迟 23ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">190.93.247.127:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8758</span>
+                    <span class="badge badge-latency">延迟 24ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">172.67.163.56:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8719</span>
+                    <span class="badge badge-latency">延迟 25ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+                </div>
+                
+            <div class="section-title">🔑 推荐代理 (1)</div>
+            <div class="proxy-list">
+                
+            <div class="proxy-item">
+                <div class="ip-address">94.141.178.82:1088</div>
+                <div class="ip-meta">
+                    <span class="badge badge-type">SOCKS5</span>
+                    <span class="badge badge-latency">1238ms</span>
+                    <span class="badge badge-source">proxifly</span>
+                    <span class="badge badge-colo">RU</span>
+                    
+                </div>
+            </div>
+            </div>
+                <div class="region-downloads">
+                    <a href="ip_RU.txt" class="region-download-btn btn-primary" download>📥 下载IP</a>
+                    <a href="proxy_RU.txt" class="region-download-btn btn-success" download>🔑 下载代理</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="region-card">
+            <div class="region-header">
+                <span>🇸🇬 新加坡 (SG)</span>
+                <span class="region-count">11 节点</span>
+            </div>
+            <div class="region-body">
+                <div class="section-title">📡 优选IP (6)</div>
+                <div class="ip-list">
+                    
+            <div class="ip-item">
+                <div class="ip-address">104.16.168.24:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8767</span>
+                    <span class="badge badge-latency">延迟 24ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.18.231.245:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8696</span>
+                    <span class="badge badge-latency">延迟 30ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">172.66.134.246:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8693</span>
+                    <span class="badge badge-latency">延迟 25ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">162.159.128.209:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8658</span>
+                    <span class="badge badge-latency">延迟 24ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.21.216.205:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8638</span>
+                    <span class="badge badge-latency">延迟 22ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.25.241.63:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8626</span>
+                    <span class="badge badge-latency">延迟 24ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+                </div>
+                
+                <div class="region-downloads">
+                    <a href="ip_SG.txt" class="region-download-btn btn-primary" download>📥 下载IP</a>
+                    <a href="proxy_SG.txt" class="region-download-btn btn-success" download>🔑 下载代理</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="region-card">
+            <div class="region-header">
+                <span>🇺🇸 美国 (US)</span>
+                <span class="region-count">12 节点</span>
+            </div>
+            <div class="region-body">
+                <div class="section-title">📡 优选IP (6)</div>
+                <div class="ip-list">
+                    
+            <div class="ip-item">
+                <div class="ip-address">162.159.1.135:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8853</span>
+                    <span class="badge badge-latency">延迟 24ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.17.46.207:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8796</span>
+                    <span class="badge badge-latency">延迟 24ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.17.212.180:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8767</span>
+                    <span class="badge badge-latency">延迟 25ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.19.200.241:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8690</span>
+                    <span class="badge badge-latency">延迟 27ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.25.164.166:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8672</span>
+                    <span class="badge badge-latency">延迟 24ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+            <div class="ip-item">
+                <div class="ip-address">104.17.35.123:443</div>
+                <div class="ip-meta">
+                    <span class="badge badge-score">分数 0.8638</span>
+                    <span class="badge badge-latency">延迟 27ms</span>
+                    <span class="badge badge-colo">COLO IAD</span>
+                </div>
+            </div>
+                </div>
+                
+            <div class="section-title">🔑 推荐代理 (6)</div>
+            <div class="proxy-list">
+                
+            <div class="proxy-item">
+                <div class="ip-address">192.252.220.92:17328</div>
+                <div class="ip-meta">
+                    <span class="badge badge-type">SOCKS5</span>
+                    <span class="badge badge-latency">478ms</span>
+                    <span class="badge badge-source">proxifly</span>
+                    <span class="badge badge-colo">US</span>
+                    
+                </div>
+            </div>
+            <div class="proxy-item">
+                <div class="ip-address">184.170.251.30:11288</div>
+                <div class="ip-meta">
+                    <span class="badge badge-type">SOCKS5</span>
+                    <span class="badge badge-latency">508ms</span>
+                    <span class="badge badge-source">proxifly</span>
+                    <span class="badge badge-colo">US</span>
+                    
+                </div>
+            </div>
+            <div class="proxy-item">
+                <div class="ip-address">192.252.211.197:14921</div>
+                <div class="ip-meta">
+                    <span class="badge badge-type">SOCKS5</span>
+                    <span class="badge badge-latency">519ms</span>
+                    <span class="badge badge-source">proxifly</span>
+                    <span class="badge badge-colo">US</span>
+                    
+                </div>
+            </div>
+            <div class="proxy-item">
+                <div class="ip-address">208.102.51.6:58208</div>
+                <div class="ip-meta">
+                    <span class="badge badge-type">SOCKS5</span>
+                    <span class="badge badge-latency">599ms</span>
+                    <span class="badge badge-source">proxifly</span>
+                    <span class="badge badge-colo">US</span>
+                    
+                </div>
+            </div>
+            <div class="proxy-item">
+                <div class="ip-address">69.61.200.104:36181</div>
+                <div class="ip-meta">
+                    <span class="badge badge-type">SOCKS5</span>
+                    <span class="badge badge-latency">608ms</span>
+                    <span class="badge badge-source">proxifly</span>
+                    <span class="badge badge-colo">US</span>
+                    
+                </div>
+            </div>
+            <div class="proxy-item">
+                <div class="ip-address">66.42.224.229:41679</div>
+                <div class="ip-meta">
+                    <span class="badge badge-type">SOCKS5</span>
+                    <span class="badge badge-latency">629ms</span>
+                    <span class="badge badge-source">proxifly</span>
+                    <span class="badge badge-colo">US</span>
+                    
+                </div>
+            </div>
+            </div>
+                <div class="region-downloads">
+                    <a href="ip_US.txt" class="region-download-btn btn-primary" download>📥 下载IP</a>
+                    <a href="proxy_US.txt" class="region-download-btn btn-success" download>🔑 下载代理</a>
+                </div>
+            </div>
+        </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>Powered by Cloudflare IP Scanner V2.1</strong></p>
+            <p>🚀 多数据源聚合 | 智能API检测 | 自动化测试</p>
+            <p>支持地区: 加拿大 🇨🇦 | 德国 🇩🇪 | 法国 🇫🇷 | 英国 🇬🇧 | 香港 🇭🇰 | 印度 🇮🇳 | 意大利 🇮🇹 | 日本 🇯🇵 | 荷兰 🇳🇱 | 俄罗斯 🇷🇺 | 新加坡 🇸🇬 | 美国 🇺🇸</p>
+        </div>
+    </div>
+</body>
+</html>
